@@ -3,9 +3,10 @@ Jesterous.net - A Blog website
 
 Visit
 --------------
-https://jesterous.net/
+https://jesterous.cyecize.fun
+
 --------------
-https://jesterous.net/?lang=en
+https://jesterous.cyecize.fun?lang=en
 
 Features
 --------------
