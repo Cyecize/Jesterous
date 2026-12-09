@@ -10,8 +10,8 @@ namespace AppBundle\Controller;
 
 
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
 
 class AuthorController extends BaseController
@@ -24,11 +24,11 @@ class AuthorController extends BaseController
 
 
     /**
-     * @Route("/author/panel", name="author_panel")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
-     * @Security("has_role('ROLE_AUTHOR')")
      */
+    #[Route("/author/panel", name: "author_panel")]
+    #[IsGranted('ROLE_AUTHOR')]
     public function authorPanel(Request $request){
 
         return $this->render('author/panel.html.twig', [

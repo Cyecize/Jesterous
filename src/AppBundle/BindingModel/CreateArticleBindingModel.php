@@ -11,16 +11,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class CreateArticleBindingModel
 {
-    /**
-     * @Assert\NotNull(message="field is empty")
-     * @Assert\NotBlank(message="field is empty")
-     * @Assert\Length(max="100", maxMessage="Length exceeded")
-     */
+    #[Assert\NotNull(message: 'field is empty')]
+    #[Assert\NotBlank(message: 'field is empty')]
+    #[Assert\Length(max: 100, maxMessage: 'Length exceeded')]
     private $title;
 
-    /**
-     * @Assert\Length(max="255", maxMessage="Length exceeded")
-     */
+    #[Assert\Length(max: 255, maxMessage: 'Length exceeded')]
     private $summary;
 
     private $mainContent;
@@ -36,14 +32,8 @@ class CreateArticleBindingModel
      */
     private $notify;
 
-    /**
-     * @Assert\NotNull(message="Select image")
-     * @Assert\File(
-     *     maxSize="2M", maxSizeMessage="File size more than 2M",
-     *     mimeTypes={"image/png", "mage/jpg", "image/jpeg"},
-     *     mimeTypesMessage="Please upload a valid jpg"
-     * )
-     */
+    #[Assert\NotNull(message: 'Select image')]
+    #[Assert\File(maxSize: '2M', maxSizeMessage: 'File size more than 2M', mimeTypes: ["image/png", "mage/jpg", "image/jpeg"], mimeTypesMessage: 'Please upload a valid jpg')]
     private $file;
 
     public function __construct()

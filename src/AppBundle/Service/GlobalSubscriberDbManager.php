@@ -35,7 +35,7 @@ class GlobalSubscriberDbManager implements IGlobalSubscriberDbManager
     public function unsubscribe(GlobalSubscriber $subscriber): void
     {
         $subscriber->setIsSubscribed(false);
-        $this->entityManager->merge($subscriber);
+        $this->entityManager->persist($subscriber);
         $this->entityManager->flush();
     }
 
@@ -73,7 +73,7 @@ class GlobalSubscriberDbManager implements IGlobalSubscriberDbManager
         $sub = $this->findAnyByEmail($email);
         if ($sub != null) {
             $sub->setIsSubscribed(true);
-            $this->entityManager->merge($sub);
+            $this->entityManager->persist($sub);
             $this->entityManager->flush();
         } else {
             $sub = $this->createSubscriber($email);

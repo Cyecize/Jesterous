@@ -13,14 +13,10 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class UserInfoBindingModel
 {
-    /**
-     * @Assert\Length(max="1000", maxMessage="fieldTooLong")
-     */
+    #[Assert\Length(max: 1000, maxMessage: 'fieldTooLong')]
     private $userDescription;
 
-    /**
-     * @Assert\Length(max="50", maxMessage="fieldTooLong")
-     */
+    #[Assert\Length(max: 50, maxMessage: 'fieldTooLong')]
     private $nickname;
 
     public function __construct()

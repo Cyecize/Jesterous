@@ -17,7 +17,7 @@ use AppBundle\Form\FeedbackType;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\Util\Pageable;
 use AppBundle\Util\PageRequest;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Request;
 
 class DefaultController extends BaseController
@@ -53,11 +53,11 @@ class DefaultController extends BaseController
     }
 
     /**
-     * @Route("/", name="homepage")
      * @param Request $request
      * @param IArticleAsMessageManager $articleAsMessage
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/", name: "homepage")]
     public function indexAction(Request $request, IArticleAsMessageManager $articleAsMessage)
     {
         $lang = $request->get('lang');
@@ -87,13 +87,13 @@ class DefaultController extends BaseController
     }
 
     /**
-     * @Route("/contacts", name="contacts_page")
      * @param Request $request
      * @param IQuestionDbManager $questionDbManager
      * @param IUserDbManager $userDb
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/contacts", name: "contacts_page")]
     public function contactsAction(Request $request, IQuestionDbManager $questionDbManager, IUserDbManager $userDb)
     {
         $info = null;
@@ -127,9 +127,9 @@ class DefaultController extends BaseController
     }
 
     /**
-     * @Route("/privacy", name="privacy_policy")
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/privacy", name: "privacy_policy")]
     public function privacy()
     {
         return $this->render('default/privacy-policy.html.twig');

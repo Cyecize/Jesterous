@@ -5,77 +5,43 @@ namespace AppBundle\Entity;
 use AppBundle\Constants\Config;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * Comment
- *
- * @ORM\Table(name="comments")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\CommentRepository")
- */
+#[ORM\Table(name: 'comments')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\CommentRepository')]
 class Comment
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="date_added", type="datetime")
-     */
+    #[ORM\Column(name: 'date_added', type: 'datetime')]
     private $dateAdded;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="content", type="text")
-     */
+    #[ORM\Column(name: 'content', type: 'text')]
     private $content;
 
-    /**
-     * @var string
-     * @ORM\Column(name="commenter_name", type="string", nullable=false, length=100)
-     */
+    #[ORM\Column(name: 'commenter_name', type: 'string', nullable: false, length: 100)]
     private $commenterName;
 
-    /**
-     * @var string
-     * @ORM\Column(name="commenter_email", type="string", nullable=false, length=100)
-     */
+    #[ORM\Column(name: 'commenter_email', type: 'string', nullable: false, length: 100)]
     private $commenterEmail;
 
 
-    /**
-     * @var Comment
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\Comment", inversedBy="replies")
-     * @ORM\JoinColumn(name="parent_id", referencedColumnName="id", nullable=true, onDelete="CASCADE")
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\Comment', inversedBy: 'replies')]
+    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     private $parentComment;
 
 
-    /**
-     * @var Comment[]
-     * @ORM\OneToMany(targetEntity="AppBundle\Entity\Comment", mappedBy="parentComment")
-     */
+    #[ORM\OneToMany(targetEntity: 'AppBundle\Entity\Comment', mappedBy: 'parentComment')]
     private $replies;
 
-    /**
-     * @var Article
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\Article", inversedBy="comments")
-     * @ORM\JoinColumn(name="article_id", referencedColumnName="id", nullable=true, onDelete="CASCADE")
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\Article', inversedBy: 'comments')]
+    #[ORM\JoinColumn(name: 'article_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     private $article;
 
 
-    /**
-     * @var User
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\User")
-     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", onDelete="CASCADE")
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\User')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $user;
 
     public function __construct()

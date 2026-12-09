@@ -4,35 +4,19 @@ namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * Banner
- *
- * @ORM\Table(name="banners")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\BannerRepository")
- */
+#[ORM\Table(name: 'banners')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\BannerRepository')]
 class Banner
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="image_link", type="string", length=255)
-     */
+    #[ORM\Column(name: 'image_link', type: 'string', length: 255)]
     private $imageLink;
 
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="order_index", type="integer")
-     */
+    #[ORM\Column(name: 'order_index', type: 'integer')]
     private $orderIndex;
 
     public function __construct()

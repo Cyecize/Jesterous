@@ -86,7 +86,7 @@ class QuoteDbManager implements IQuoteDbManager
             $quote->addLike($like);
         }
 
-        $this->entityManager->merge($quote);
+        $this->entityManager->persist($quote);
         $this->entityManager->flush();
     }
 
@@ -113,7 +113,7 @@ class QuoteDbManager implements IQuoteDbManager
     public function edit(Quote $quote, QuoteBindingModel $bindingModel): Quote
     {
        $quote = $this->modelMapper->merge($bindingModel, $quote);
-       $this->entityManager->merge($quote);
+       $this->entityManager->persist($quote);
        $this->entityManager->flush();
        return $quote;
     }
@@ -136,7 +136,7 @@ class QuoteDbManager implements IQuoteDbManager
     //PRIVATE LOGIC
     private function save(Quote $quote): Quote
     {
-        $this->entityManager->merge($quote);
+        $this->entityManager->persist($quote);
         $this->entityManager->flush();
         return $quote;
     }

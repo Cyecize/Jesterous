@@ -6,56 +6,29 @@ use AppBundle\Constants\Config;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints\DateTime;
 
-/**
- * Notification
- *
- * @ORM\Table(name="notifications")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\NotificationRepository")
- */
+#[ORM\Table(name: 'notifications')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\NotificationRepository')]
 class Notification
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="content", type="string", length=255)
-     */
+    #[ORM\Column(name: 'content', type: 'string', length: 255)]
     private $content;
 
-    /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="date", type="datetime")
-     */
+    #[ORM\Column(name: 'date', type: 'datetime')]
     private $date;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="href", type="string", length=255)
-     */
+    #[ORM\Column(name: 'href', type: 'string', length: 255)]
     private $href;
 
-    /**
-     * @var bool
-     *
-     * @ORM\Column(name="is_seen", type="boolean")
-     */
+    #[ORM\Column(name: 'is_seen', type: 'boolean')]
     private $isSeen;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\User")
-     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", onDelete="CASCADE")
-     * @var User
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\User')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $user;
 
 

@@ -17,8 +17,9 @@ use AppBundle\Exception\RestFriendlyExceptionImpl;
 use AppBundle\Exception\UserNotFoundException;
 use AppBundle\Form\EditPasswordType;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\ExpressionLanguage\Expression;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
 
 
@@ -48,10 +49,8 @@ class PasswordRecoveryController extends BaseController
         $this->mailingService = $mailing;
     }
 
-    /**
-     * @Route("/users/password/forgotten", name="forgotten_password")
-     * @Security("is_anonymous()", message="You are already logged in")
-     */
+    #[Route("/users/password/forgotten", name: "forgotten_password")]
+    #[IsGranted(new Expression("not is_granted('IS_AUTHENTICATED_REMEMBERED')"), message: 'You are already logged in')]
     public function forgotPasswordAction()
     {
         return $this->render('security/forgotten-password.html.twig', [
@@ -60,20 +59,20 @@ class PasswordRecoveryController extends BaseController
     }
 
     /**
-     * @Route("/users/password/recover/find", name="find_me",methods={"POST"})
-     * @Security("is_anonymous()", message="You are already logged in")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      * @throws \Doctrine\ORM\NonUniqueResultException
      */
+    #[Route("/users/password/recover/find", name: "find_me", methods: ["POST"])]
+    #[IsGranted(new Expression("not is_granted('IS_AUTHENTICATED_REMEMBERED')"), message: 'You are already logged in')]
     public function findMeAction(Request $request)
     {
         $this->validateToken($request);
         $err = null;
         $userOrEmail = $request->get('username');
         if ($userOrEmail == null) $userOrEmail = "";
-        $userRepo = $this->getDoctrine()->getRepository(User::class);
+        $userRepo = $this->entityManager->getRepository(User::class);
         $user = $userRepo->findByUsernameOrEmail($userOrEmail);
         if ($user == null)
             return $this->render('security/forgotten-password.html.twig', ['error' => $this->language->userNotFound($userOrEmail)]);
@@ -81,8 +80,6 @@ class PasswordRecoveryController extends BaseController
     }
 
     /**
-     * @Route("/users/password/recover/{username}", name="recover_password", defaults={"username"=null})
-     * @Security("is_anonymous()", message="You are already logged in")
      * @param Request $request
      * @param $username
      * @param \Swift_Mailer $mailer
@@ -90,7 +87,9 @@ class PasswordRecoveryController extends BaseController
      * @throws UserNotFoundException
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
-    public function sendPasswordResetEmailAction(Request $request, $username, \Swift_Mailer $mailer)
+    #[Route("/users/password/recover/{username}", name: "recover_password", defaults: ["username" => null])]
+    #[IsGranted(new Expression("not is_granted('IS_AUTHENTICATED_REMEMBERED')"), message: 'You are already logged in')]
+    public function sendPasswordResetEmailAction(Request $request, $username)
     {
         $user = $this->userService->findOneByUsername($username);
         if ($user == null)
@@ -100,14 +99,7 @@ class PasswordRecoveryController extends BaseController
             $this->validateToken($request);
             $passRec = $this->passwordRecoveryDbManager->addPasswordRecovery($user);
             $this->mailingService->sendMessagePasswordRecovery($passRec, $user);
-            try {
-                $spool = $mailer->getTransport()->getSpool();
-                $transport = $this->get('swiftmailer.transport.real');
-                $spool->flushQueue($transport);
-                return $this->render('security/request-was-send.html.twig');
-            } catch (\Exception $exception) {
-
-            }
+            return $this->render('security/request-was-send.html.twig');
         }
         return $this->render('security/send-reset-request.html.twig', [
             'user' => $user
@@ -115,12 +107,12 @@ class PasswordRecoveryController extends BaseController
     }
 
     /**
-     * @Route("/users/password/reset", name="reset_password")
-     * @Security("is_anonymous()", message="You are already logged in")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/users/password/reset", name: "reset_password")]
+    #[IsGranted(new Expression("not is_granted('IS_AUTHENTICATED_REMEMBERED')"), message: 'You are already logged in')]
     public function resetPasswordAction(Request $request)
     {
         $username = $request->get('username');

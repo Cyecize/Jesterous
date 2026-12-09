@@ -11,12 +11,13 @@ namespace AppBundle\Controller;
 use AppBundle\Constants\Roles;
 use AppBundle\Exception\RestFriendlyExceptionImpl;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Symfony\Contracts\Service\Attribute\Required;
 
-abstract class BaseController extends Controller
+abstract class BaseController extends AbstractController
 {
     private const INVALID_TOKEN =  "Invalid token";
 
@@ -30,22 +31,39 @@ abstract class BaseController extends Controller
      */
     protected $language;
 
+    /**
+     * @var ValidatorInterface
+     */
+    protected $validator;
+
+    /**
+     * @var EntityManagerInterface
+     */
+    protected $entityManager;
+
     public function __construct(LocalLanguage $language)
     {
         $this->currentLang = $language->getLocalLang();
         $this->language = $language;
     }
 
+    #[Required]
+    public function setBaseDependencies(ValidatorInterface $validator, EntityManagerInterface $entityManager): void
+    {
+        $this->validator = $validator;
+        $this->entityManager = $entityManager;
+    }
+
     protected function isUserLogged(): bool{
-        return  $this->get('security.authorization_checker')->isGranted(Roles::ROLE_USER);  //when user is logged
+        return $this->isGranted(Roles::ROLE_USER);
     }
 
     protected function isAdminLogged(): bool{
-        return $this->get('security.authorization_checker')->isGranted(Roles::ROLE_ADMIN, 'ROLES');
+        return $this->isGranted(Roles::ROLE_ADMIN);
     }
 
     protected function isAuthorLogged(): bool{
-        return $this->get('security.authorization_checker')->isGranted(Roles::ROLE_AUTHOR, 'ROLES');
+        return $this->isGranted(Roles::ROLE_AUTHOR);
     }
 
     protected function getUserId() : int {
@@ -57,7 +75,7 @@ abstract class BaseController extends Controller
      * @return \Symfony\Component\Validator\ConstraintViolationListInterface
      */
     protected function validate($bindingModel){
-       return $this->get('validator')->validate($bindingModel);
+       return $this->validator->validate($bindingModel);
     }
 
     /**

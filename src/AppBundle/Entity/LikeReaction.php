@@ -5,36 +5,21 @@ namespace AppBundle\Entity;
 use AppBundle\Constants\Config;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * LikeReaction
- *
- * @ORM\Table(name="likes")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\LikeReactionRepository")
- */
+#[ORM\Table(name: 'likes')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\LikeReactionRepository')]
 class LikeReaction
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="date_liked", type="datetime")
-     */
+    #[ORM\Column(name: 'date_liked', type: 'datetime')]
     private $dateLiked;
 
 
-    /**
-     * @var User
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\User")
-     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", onDelete="CASCADE")
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\User')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $user;
 
     public function __construct()

@@ -13,11 +13,11 @@ use Symfony\Component\Yaml\Yaml;
 
 class YamlParser
 {
-    private const FILE_PATH = "../app/config/parameters.yml";
+    private const FILE_PATH = __DIR__ . "/../../../app/config/parameters.yml";
 
     private $filePath;
 
-    public function __construct(string $pathToFile = null)
+    public function __construct(?string $pathToFile = null)
     {
         if ($pathToFile != null)
             $this->filePath = $pathToFile;
@@ -35,7 +35,7 @@ class YamlParser
         return self::getFile()["parameters"]["fb_app_id"];
     }
 
-    public static function getFile(string $path = null): array
+    public static function getFile(?string $path = null): array
     {
         if ($path == null) $path = self::FILE_PATH;
         return Yaml::parse(file_get_contents($path));
@@ -43,7 +43,7 @@ class YamlParser
 
     public static function saveFile(array $params, string $path): void
     {
-        $yamlFile = YAML::dump($params);
+        $yamlFile = Yaml::dump($params);
         file_put_contents($path, $yamlFile);
     }
 }

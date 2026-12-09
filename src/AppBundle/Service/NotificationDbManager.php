@@ -115,7 +115,7 @@ class NotificationDbManager implements INotificationDbManager
     //PRIVATE
     private function edit(Notification $notification)
     {
-        $this->entityManager->merge($notification);
+        $this->entityManager->persist($notification);
         $this->entityManager->flush();
     }
 }

@@ -16,7 +16,6 @@ use AppBundle\Entity\Language;
 use AppBundle\Service\LanguagePacks\BulgarianILanguagePack;
 use AppBundle\Service\LanguagePacks\EnglishILanguagePack;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\Debug\Exception\UndefinedMethodException;
 
 class LocalLanguage implements ILanguagePack
 {
@@ -96,7 +95,9 @@ class LocalLanguage implements ILanguagePack
 
     private function setCookie($lang)
     {
-        setcookie(Config::COOKIE_LANG_NAME, $lang, time() + self::COOKIE_EXPIRE, '/');
+        if (PHP_SAPI !== 'cli' && !headers_sent()) {
+            setcookie(Config::COOKIE_LANG_NAME, $lang, time() + self::COOKIE_EXPIRE, '/');
+        }
     }
 
     //IMPLEMENTATIONS

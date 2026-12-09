@@ -20,7 +20,7 @@ use AppBundle\ViewModel\ArticleAsMessageViewModel;
 
 class ArticleAsMessageManager implements IArticleAsMessageManager
 {
-    private const FILE_PATH = "../app/config/article_as_message.yml";
+    private const FILE_PATH = __DIR__ . "/../../../app/config/article_as_message.yml";
 
     private const SUBSCRIBE_REWARD = "subscribe_reward";
     private const SUBSCRIBE_MESSAGE = "subscribe_message";

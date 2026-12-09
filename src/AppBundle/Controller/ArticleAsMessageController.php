@@ -12,8 +12,8 @@ use AppBundle\BindingModel\ArticleAsMessageBindingModel;
 use AppBundle\Contracts\IArticleAsMessageManager;
 use AppBundle\Form\ArticleAsMessageType;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
 
 class ArticleAsMessageController extends BaseController
@@ -30,12 +30,12 @@ class ArticleAsMessageController extends BaseController
     }
 
     /**
-     * @Route("/admin/article-as-a-message",name="article_as_a_message")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/admin/article-as-a-message", name: "article_as_a_message")]
+    #[IsGranted('ROLE_ADMIN')]
     public function showSettingsAction(Request $request)
     {
         $bindingModel = new ArticleAsMessageBindingModel();

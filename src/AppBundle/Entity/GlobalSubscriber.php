@@ -5,42 +5,22 @@ namespace AppBundle\Entity;
 use AppBundle\Constants\Config;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * GlobalSubscriber
- *
- * @ORM\Table(name="global_subscribers")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\GlobalSubscriberRepository")
- */
+#[ORM\Table(name: 'global_subscribers')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\GlobalSubscriberRepository')]
 class GlobalSubscriber
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="email", type="string", length=50, unique=true)
-     */
+    #[ORM\Column(name: 'email', type: 'string', length: 50, unique: true)]
     private $email;
 
-    /**
-     * @var bool
-     *
-     * @ORM\Column(name="is_subscribed", type="boolean")
-     */
+    #[ORM\Column(name: 'is_subscribed', type: 'boolean')]
     private $isSubscribed;
 
-    /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="date_subbed", type="datetime")
-     */
+    #[ORM\Column(name: 'date_subbed', type: 'datetime')]
     private $dateSubbed;
 
 

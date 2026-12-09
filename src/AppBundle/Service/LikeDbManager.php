@@ -29,7 +29,7 @@ class LikeDbManager implements ILikeDbManager
     public function __construct(EntityManagerInterface $em)
     {
         $this->entityManager = $em;
-        $this->quoteRepo = $em->getRepository(LikeReaction::class);
+        $this->likeRepo = $em->getRepository(LikeReaction::class);
     }
 
     function createLike(LikeReaction $likeReaction): LikeReaction

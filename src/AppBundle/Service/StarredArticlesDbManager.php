@@ -69,7 +69,7 @@ class StarredArticlesDbManager implements IStarredArticlesDbManager
     }
 
     private function save($o){
-        $this->entityManager->merge($o);
+        $this->entityManager->persist($o);
         $this->entityManager->flush();
     }
 }

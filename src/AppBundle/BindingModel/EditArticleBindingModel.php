@@ -14,16 +14,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class EditArticleBindingModel
 {
-    /**
-     * @Assert\NotNull(message="field is empty")
-     * @Assert\NotBlank(message="field is empty")
-     * @Assert\Length(max="100", maxMessage="Length exceeded")
-     */
+    #[Assert\NotNull(message: 'field is empty')]
+    #[Assert\NotBlank(message: 'field is empty')]
+    #[Assert\Length(max: 100, maxMessage: 'Length exceeded')]
     private $title;
 
-    /**
-     * @Assert\Length(max="255", maxMessage="Length exceeded")
-     */
+    #[Assert\Length(max: 255, maxMessage: 'Length exceeded')]
     private $summary;
 
     private $mainContent;
@@ -38,9 +34,7 @@ class EditArticleBindingModel
 
     private $notify;
 
-    /**
-     * @Assert\NotNull(message="Daily views can't be null, mate ==)")
-     */
+    #[Assert\NotNull(message: "Daily views can't be null, mate ==)")]
     private $dailyViews;
 
     public function __construct()

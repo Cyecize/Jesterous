@@ -20,8 +20,7 @@ class FeedbackType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function buildForm(FormBuilderInterface $builder, array $options)
-    {
+    public function buildForm(FormBuilderInterface $builder, array $options): void {
         $builder
             ->add('name', TextType::class)
             ->add('email', TextType::class)
@@ -31,8 +30,7 @@ class FeedbackType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function configureOptions(OptionsResolver $resolver)
-    {
+    public function configureOptions(OptionsResolver $resolver): void {
         $resolver->setDefaults(array(//'data_class' => 'AppBundle\Entity\Comment'
         ));
     }

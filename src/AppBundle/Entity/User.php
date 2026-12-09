@@ -5,102 +5,58 @@ namespace AppBundle\Entity;
 use AppBundle\Constants\Config;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-/**
- * User
- *
- * @ORM\Table(name="users")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\UserRepository")
- */
-class User implements UserInterface
+#[ORM\Table(name: 'users')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\UserRepository')]
+class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="username", type="string", length=100, unique=true)
-     */
+    #[ORM\Column(name: 'username', type: 'string', length: 100, unique: true)]
     private $username;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="email", type="string", length=100, unique=true)
-     */
+    #[ORM\Column(name: 'email', type: 'string', length: 100, unique: true)]
     private $email;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="password", type="string", length=255)
-     */
+    #[ORM\Column(name: 'password', type: 'string', length: 255)]
     private $password;
 
-    /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="date_registered", type="datetime")
-     */
+    #[ORM\Column(name: 'date_registered', type: 'datetime')]
     private $dateRegistered;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="user_description", type="text", nullable=true)
-     */
+    #[ORM\Column(name: 'user_description', type: 'text', nullable: true)]
     private $userDescription;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="profile_image", type="string", length=255, nullable=true)
-     */
+    #[ORM\Column(name: 'profile_image', type: 'string', length: 255, nullable: true)]
     private $profileImage;
 
-    /**
-     * @var string
-     * @ORM\Column(name="nickname", type="string", length=100, nullable=true)
-     */
+    #[ORM\Column(name: 'nickname', type: 'string', length: 100, nullable: true)]
     private $nickname;
 
-    /**
-     * @var ArrayCollection
-     * @ORM\ManyToMany(targetEntity="AppBundle\Entity\Role")
-     * @ORM\JoinTable(name="roles_users", joinColumns={@ORM\JoinColumn(name="user_id", onDelete="CASCADE")}, inverseJoinColumns={@ORM\JoinColumn(name="role_id", onDelete="CASCADE")})
-     */
+    #[ORM\ManyToMany(targetEntity: 'AppBundle\Entity\Role')]
+    #[ORM\JoinTable(name: 'roles_users')]
+    #[ORM\JoinColumn(name: 'user_id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'role_id', onDelete: 'CASCADE')]
     private $roles;
 
-    /**
-     * @ORM\ManyToMany(targetEntity="AppBundle\Entity\User", inversedBy="followers")
-     * @ORM\JoinTable(name="users_followers",
-     *     joinColumns={@ORM\JoinColumn(name="following_user_id", referencedColumnName="id", onDelete="CASCADE")},
-     *     inverseJoinColumns={@ORM\JoinColumn(name="followed_user_id", referencedColumnName="id", onDelete="CASCADE")})
-     * @var User[]
-     */
+    #[ORM\ManyToMany(targetEntity: 'AppBundle\Entity\User', inversedBy: 'followers')]
+    #[ORM\JoinTable(name: 'users_followers')]
+    #[ORM\JoinColumn(name: 'following_user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'followed_user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $following;
 
-    /**
-     * @ORM\ManyToMany(targetEntity="AppBundle\Entity\User", mappedBy="following")
-     * @var User[]
-     */
+    #[ORM\ManyToMany(targetEntity: 'AppBundle\Entity\User', mappedBy: 'following')]
     private $followers;
 
-    /**
-     * @ORM\ManyToMany(targetEntity="AppBundle\Entity\Article", inversedBy="usersThatStarred")
-     * @ORM\JoinTable(name="users_starred_articles",
-     *      joinColumns={@ORM\JoinColumn(name="user_id", referencedColumnName="id", onDelete="CASCADE")},
-     *      inverseJoinColumns={@ORM\JoinColumn(name="article_id", referencedColumnName="id", onDelete="CASCADE")})
-     * @var Article[]
-     */
+    #[ORM\ManyToMany(targetEntity: 'AppBundle\Entity\Article', inversedBy: 'usersThatStarred')]
+    #[ORM\JoinTable(name: 'users_starred_articles')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'article_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $starredArticles;
 
     public function __construct()
@@ -187,11 +143,38 @@ class User implements UserInterface
     /**
      * Get password
      *
-     * @return string
+     * @return string|null
      */
-    public function getPassword()
+    public function getPassword(): ?string
     {
         return $this->password;
+    }
+
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->username;
+    }
+
+    public function __serialize(): array
+    {
+        return [
+            'id' => $this->id,
+            'username' => $this->username,
+            'email' => $this->email,
+            'password' => $this->password,
+        ];
+    }
+
+    public function __unserialize(array $data): void
+    {
+        $this->id = $data['id'] ?? null;
+        $this->username = $data['username'] ?? null;
+        $this->email = $data['email'] ?? null;
+        $this->password = $data['password'] ?? null;
+        $this->roles = new ArrayCollection();
+        $this->following = new ArrayCollection();
+        $this->followers = new ArrayCollection();
+        $this->starredArticles = new ArrayCollection();
     }
 
 
@@ -295,45 +278,36 @@ class User implements UserInterface
     /**
      * Returns the roles granted to the user.
      *
-     * <code>
-     * public function getRoles()
-     * {
-     *     return array('ROLE_USER');
-     * }
-     * </code>
-     *
-     * Alternatively, the roles might be stored on a ``roles`` property,
-     * and populated in any number of different ways when the user object
-     * is created.
-     *
-     * @return array (Role|string)[] The user roles
+     * @return string[] The user roles
      */
-    public function getRoles()
+    public function getRoles(): array
     {
-        return $this->roles->toArray();
+        $roles = [];
+        foreach ($this->roles as $role) {
+            if ($role instanceof Role) {
+                $roles[] = $role->getRole();
+            } elseif (is_string($role)) {
+                $roles[] = $role;
+            }
+        }
+        return array_values(array_unique($roles));
     }
 
     /**
      * Returns the salt that was originally used to encode the password.
      *
-     * This can return null if the password was not encoded using a salt.
-     *
      * @return string|null The salt
      */
-    public function getSalt()
+    public function getSalt(): ?string
     {
-
+        return null;
     }
 
     /**
      * Removes sensitive data from the user.
-     *
-     * This is important if, at any given point, sensitive information like
-     * the plain-text password is stored on this object.
      */
-    public function eraseCredentials()
+    public function eraseCredentials(): void
     {
-
     }
 
     /**

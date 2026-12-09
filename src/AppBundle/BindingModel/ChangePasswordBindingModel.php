@@ -13,21 +13,15 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class ChangePasswordBindingModel
 {
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
     private $oldPassword;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\Length(min=6, minMessage="passwordIsLessThanLength")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\Length(min: 6, minMessage: 'passwordIsLessThanLength')]
     private $newPassword;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\EqualTo(propertyPath="newPassword", message="passwordsDoNotMatch")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\EqualTo(propertyPath: 'newPassword', message: 'passwordsDoNotMatch')]
     private $confPassword;
 
     public function __construct()

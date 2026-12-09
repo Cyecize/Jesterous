@@ -5,42 +5,23 @@ namespace AppBundle\Entity;
 use AppBundle\Constants\Config;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * PasswordRecovery
- *
- * @ORM\Table(name="password_recovery")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\PasswordRecoveryRepository")
- */
+#[ORM\Table(name: 'password_recovery')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\PasswordRecoveryRepository')]
 class PasswordRecovery
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="token", type="string", length=255, unique=true)
-     */
+    #[ORM\Column(name: 'token', type: 'string', length: 255, unique: true)]
     private $token;
 
-    /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="time_requested", type="datetime")
-     */
+    #[ORM\Column(name: 'time_requested', type: 'datetime')]
     private $timeRequested;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\User")
-     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", onDelete="CASCADE", unique=true)
-     * @var User
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\User')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'CASCADE', unique: true)]
     private $user;
 
     public function __construct()

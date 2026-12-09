@@ -25,8 +25,8 @@ use AppBundle\Form\EditArticleType;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\Util\Pageable;
 use AppBundle\ViewModel\CategoriesViewModel;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -80,10 +80,10 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/articles/browse", name="browse_articles")
      * @param Request $request
      * @return Response
      */
+    #[Route("/articles/browse", name: "browse_articles")]
     public function browseArticles(Request $request)
     {
         $lang = $this->language->findLanguageByName($this->language->getLocalLang());
@@ -97,12 +97,12 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/articles/lang/{lang}/load-more", name="browse_articles_load_more", defaults={"lang":"bg"})
      * @param Request $request
      * @param $lang
      * @return Response
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/articles/lang/{lang}/load-more", name: "browse_articles_load_more", defaults: ["lang" => "bg"])]
     public function browseArticlesLoadMore(Request $request, $lang)
     {
         $language = $this->language->findLanguageByName($lang);
@@ -113,11 +113,11 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/articles/create", name="create_article")
-     * @Security("has_role('ROLE_AUTHOR')")
      * @param Request $request
      * @return Response
      */
+    #[Route("/articles/create", name: "create_article")]
+    #[IsGranted('ROLE_AUTHOR')]
     public function createArticleRequest(Request $request)
     {
         $articleBindingModel = new CreateArticleBindingModel();
@@ -147,13 +147,13 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/articles/edit/{id}", name="edit_article", defaults={"id":null})
-     * @Security("has_role('ROLE_AUTHOR')")
      * @param Request $request
      * @param $id
      * @return Response
      * @throws ArticleNotFoundException
      */
+    #[Route("/articles/edit/{id}", name: "edit_article", defaults: ["id" => null])]
+    #[IsGranted('ROLE_AUTHOR')]
     public function editArticleAction(Request $request, $id)
     {
         $article = $this->articleService->findOneById($id, true);
@@ -194,10 +194,8 @@ class ArticleController extends BaseController
             ]);
     }
 
-    /**
-     * @Route("/articles/my", name="my_articles")
-     * @Security("has_role('ROLE_AUTHOR')")
-     */
+    #[Route("/articles/my", name: "my_articles")]
+    #[IsGranted('ROLE_AUTHOR')]
     public function myArticles()
     {
         return $this->render('author/articles/my-articles.html.twig',
@@ -207,11 +205,11 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/articles/my/search", name="search_my_articles")
-     * @Security("has_role('ROLE_AUTHOR')")
      * @param Request $request
      * @return Response
      */
+    #[Route("/articles/my/search", name: "search_my_articles")]
+    #[IsGranted('ROLE_AUTHOR')]
     public function searchMyArticles(Request $request)
     {
         $expr = $request->get('q');
@@ -222,11 +220,11 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/post/{id}", name="show_article", defaults={"id"=null})
      * @param $id
      * @return Response
      * @throws ArticleNotFoundException
      */
+    #[Route("/post/{id}", name: "show_article", defaults: ["id" => null])]
     public function articleDetailsAction($id)
     {
         $article = $this->articleService->findOneById($id);
@@ -242,10 +240,10 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/articles/latest/load-more", name="latest_articles_load_more")
      * @param Request $request
      * @return Response
      */
+    #[Route("/articles/latest/load-more", name: "latest_articles_load_more")]
     public function loadMoreArticlesAction(Request $request)
     {
         $page = $this->articleService->findArticlesByCategories(new Pageable($request), $this->categoryService->findAllLocalCategories());
@@ -255,11 +253,11 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/articles/latest/load-more-json", name="all_articles_load_more_json")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return JsonResponse
      */
+    #[Route("/articles/latest/load-more-json", name: "all_articles_load_more_json")]
+    #[IsGranted('ROLE_ADMIN')]
     public function loadMoreArticlesJson(Request $request)
     {
         $page = $this->articleService->findArticlesByCategories(new Pageable($request), $this->categoryService->findAllLocalCategories(), true);
@@ -272,12 +270,12 @@ class ArticleController extends BaseController
     }
 
     /**
-     * @Route("/articles/{id}/view", name="article_add_view", defaults={"id":null}, methods={"POST"})
      * @param Request $request
      * @param $id
      * @return JsonResponse
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/articles/{id}/view", name: "article_add_view", defaults: ["id" => null], methods: ["POST"])]
     public function viewArticle(Request $request, $id)
     {
         $token = $request->get('token');

@@ -11,8 +11,8 @@ namespace AppBundle\Controller;
 use AppBundle\Contracts\IQuestionDbManager;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\Util\Pageable;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -32,11 +32,11 @@ class QuestionsController extends BaseController
     }
 
     /**
-     * @Route("/admin/questions/observe", name="show_all_questions")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/admin/questions/observe", name: "show_all_questions")]
+    #[IsGranted('ROLE_ADMIN')]
     public function allQuestionsAction(Request $request)
     {
         return $this->render('admin/questions/browse-questions.html.twig', [
@@ -45,11 +45,11 @@ class QuestionsController extends BaseController
     }
 
     /**
-     * @Route("/admin/questions/observe/{questionId}", name="show_question_details", defaults={"questionId":0})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param $questionId
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/admin/questions/observe/{questionId}", name: "show_question_details", defaults: ["questionId" => 0])]
+    #[IsGranted('ROLE_ADMIN')]
     public function questionDetailsAction($questionId)
     {
         $question = $this->questionService->findOneById(intval($questionId));

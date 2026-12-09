@@ -78,7 +78,7 @@ class BannerDbManager implements IBannerDbManager
     public function editBannerIndex(Banner $banner, int $index): Banner
     {
         $banner->setOrderIndex($index);
-        $this->entityManager->merge($banner);
+        $this->entityManager->persist($banner);
         $this->entityManager->flush();
         return $banner;
     }

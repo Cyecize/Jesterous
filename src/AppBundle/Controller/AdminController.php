@@ -15,8 +15,8 @@ use AppBundle\Exception\IllegalArgumentException;
 use AppBundle\Exception\RestFriendlyExceptionImpl;
 use AppBundle\Service\LocalLanguage;
 
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -42,11 +42,11 @@ class AdminController extends BaseController
     }
 
     /**
-     * @Route("admin/panel", name="admin_panel")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("admin/panel", name: "admin_panel")]
+    #[IsGranted('ROLE_ADMIN')]
     public function adminPanelAction(Request $request)
     {
         return $this->render('admin/panel.html.twig', [
@@ -55,10 +55,8 @@ class AdminController extends BaseController
         ]);
     }
 
-    /**
-     * @Route("/admin/users/all", name="users_observe")
-     * @Security("has_role('ROLE_ADMIN')")
-     */
+    #[Route("/admin/users/all", name: "users_observe")]
+    #[IsGranted('ROLE_ADMIN')]
     public function observeUsersAction()
     {
         $users = $this->userService->findAll();
@@ -68,12 +66,12 @@ class AdminController extends BaseController
     }
 
     /**
-     * @Route("/admin/roles/add", name="add_role", methods={"POST"})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return JsonResponse
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/admin/roles/add", name: "add_role", methods: ["POST"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function addRoleAction(Request $request)
     {
         $this->validateToken($request);
@@ -87,12 +85,12 @@ class AdminController extends BaseController
     }
 
     /**
-     * @Route("/admin/roles/remove", name="remove_role", methods={"POST"})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return JsonResponse
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/admin/roles/remove", name: "remove_role", methods: ["POST"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function removeRoleAction(Request $request)
     {
         $this->validateToken($request);

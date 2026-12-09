@@ -6,64 +6,35 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
 use function Symfony\Component\DependencyInjection\Tests\Fixtures\factoryFunction;
 
-/**
- * Quote
- *
- * @ORM\Table(name="quotes")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\QuoteRepository")
- */
+#[ORM\Table(name: 'quotes')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\QuoteRepository')]
 class Quote
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="bg_author_name", type="string", length=255)
-     */
+    #[ORM\Column(name: 'bg_author_name', type: 'string', length: 255)]
     private $bgAuthorName;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="en_author_name", type="string", length=255)
-     */
+    #[ORM\Column(name: 'en_author_name', type: 'string', length: 255)]
     private $enAuthorName;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="bg_quote", type="text")
-     */
+    #[ORM\Column(name: 'bg_quote', type: 'text')]
     private $bgQuote;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="en_quote", type="text")
-     */
+    #[ORM\Column(name: 'en_quote', type: 'text')]
     private $enQuote;
 
-    /**
-     * @var bool
-     *
-     * @ORM\Column(name="is_visible", type="boolean")
-     */
+    #[ORM\Column(name: 'is_visible', type: 'boolean')]
     private $isVisible;
 
 
-    /**
-     * @var LikeReaction[]
-     * @ORM\ManyToMany(targetEntity="AppBundle\Entity\LikeReaction")
-     * @ORM\JoinTable(name="likes_quotes", joinColumns={@ORM\JoinColumn(name="quote_id", referencedColumnName="id", onDelete="CASCADE")}, inverseJoinColumns={@ORM\JoinColumn(name="like_id", referencedColumnName="id", onDelete="CASCADE")})
-     */
+    #[ORM\ManyToMany(targetEntity: 'AppBundle\Entity\LikeReaction')]
+    #[ORM\JoinTable(name: 'likes_quotes')]
+    #[ORM\JoinColumn(name: 'quote_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'like_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $likes;
 
     public function __construct()

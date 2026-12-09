@@ -13,8 +13,7 @@ class UserRegisterType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function buildForm(FormBuilderInterface $builder, array $options)
-    {
+    public function buildForm(FormBuilderInterface $builder, array $options): void {
         $builder
             ->add('username',TextType::class)
             ->add('email', TextType::class)
@@ -25,8 +24,7 @@ class UserRegisterType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function configureOptions(OptionsResolver $resolver)
-    {
+    public function configureOptions(OptionsResolver $resolver): void {
         $resolver->setDefaults(array(
           //  'data_class' => 'AppBundle\Entity\User',
 

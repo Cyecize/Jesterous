@@ -23,7 +23,7 @@ use AppBundle\Exception\IllegalArgumentException;
 use AppBundle\Exception\RestFriendlyExceptionImpl;
 use AppBundle\Util\ModelMapper;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserDbManager implements IUserDbManager
 {
@@ -47,7 +47,7 @@ class UserDbManager implements IUserDbManager
     private $userRepo;
 
     /**
-     * @var UserPasswordEncoderInterface
+     * @var UserPasswordHasherInterface
      */
     private $passwordEncoder;
 
@@ -66,7 +66,7 @@ class UserDbManager implements IUserDbManager
      */
     private $modelMapper;
 
-    public function __construct(EntityManagerInterface $em, UserPasswordEncoderInterface $passwordEncoder, IFileManager $fileManager, ILogDbManager $logDb, ModelMapper $modelMapper)
+    public function __construct(EntityManagerInterface $em, UserPasswordHasherInterface $passwordEncoder, IFileManager $fileManager, ILogDbManager $logDb, ModelMapper $modelMapper)
     {
         $this->entityManager = $em;
         $this->userRepo = $em->getRepository(User::class);
@@ -78,7 +78,7 @@ class UserDbManager implements IUserDbManager
 
     function save(User $user): void
     {
-        $this->entityManager->merge($user);
+        $this->entityManager->persist($user);
         $this->entityManager->flush();
     }
 
@@ -111,7 +111,7 @@ class UserDbManager implements IUserDbManager
         if ($this->isUserFollowing($target, $celeb))
             throw new RestFriendlyExceptionImpl(self::USER_ALREADY_FOLLOWED);
         $target->follow($celeb);
-        $this->entityManager->merge($target);
+        $this->entityManager->persist($target);
         $this->entityManager->flush();
     }
 
@@ -120,7 +120,7 @@ class UserDbManager implements IUserDbManager
         if (!$this->isUserFollowing($target, $celeb))
             throw new RestFriendlyExceptionImpl(self::USER_ALREADY_UNFOLLOWED);
         $target->unfollow($celeb);
-        $this->entityManager->merge($target);
+        $this->entityManager->persist($target);
         $this->entityManager->flush();
     }
 
@@ -128,8 +128,8 @@ class UserDbManager implements IUserDbManager
     {
         if ($verify && !password_verify($bindingModel->getOldPassword(), $user->getPassword()))
             throw new IllegalArgumentException("passwordIsIncorrect");
-        $user->setPassword($this->passwordEncoder->encodePassword($user, $bindingModel->getNewPassword()));
-        $this->entityManager->merge($user);
+        $user->setPassword($this->passwordEncoder->hashPassword($user, $bindingModel->getNewPassword()));
+        $this->entityManager->persist($user);
         $this->entityManager->flush();
     }
 
@@ -138,7 +138,7 @@ class UserDbManager implements IUserDbManager
         if ($user->getProfileImage() != null)
             $this->fileService->removeFile(substr($user->getProfileImage(), 1));
         $user->setProfileImage($this->fileService->uploadFileToUser($bindingModel->getFile(), $user));
-        $this->entityManager->merge($user);
+        $this->entityManager->persist($user);
         $this->entityManager->flush();
     }
 

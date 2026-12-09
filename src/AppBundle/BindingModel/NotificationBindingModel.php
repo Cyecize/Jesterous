@@ -13,16 +13,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class NotificationBindingModel
 {
-    /**
-     * @Assert\NotNull(message="field cannot be null")
-     * @Assert\NotBlank()
-     */
+    #[Assert\NotNull(message: 'field cannot be null')]
+    #[Assert\NotBlank]
     private $message;
 
-    /**
-     * @Assert\NotNull()
-     * @Assert\NotBlank()
-     */
+    #[Assert\NotNull]
+    #[Assert\NotBlank]
     private $href;
 
     public function __construct()

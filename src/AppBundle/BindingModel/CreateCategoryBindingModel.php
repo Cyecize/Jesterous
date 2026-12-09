@@ -13,17 +13,13 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class CreateCategoryBindingModel
 {
-    /**
-     * @Assert\NotNull(message="field cannot be empty")
-     * @Assert\NotBlank()
-     * @Assert\Length(max="50", maxMessage="category name too long")
-     */
+    #[Assert\NotNull(message: 'field cannot be empty')]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 50, maxMessage: 'category name too long')]
     private $categoryName;
 
-    /**
-     * @Assert\NotNull(message="field cannot be empty")
-     * @Assert\NotBlank()
-     */
+    #[Assert\NotNull(message: 'field cannot be empty')]
+    #[Assert\NotBlank]
     private $locale;
 
 

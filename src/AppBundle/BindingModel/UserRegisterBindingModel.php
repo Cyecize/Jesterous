@@ -14,27 +14,19 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class UserRegisterBindingModel
 {
-    /**
-     * @Assert\NotBlank(message="invalidUsername")
-     * @Assert\Regex(pattern="/^\w+$/", message="invalidUsername")
-     */
+    #[Assert\NotBlank(message: 'invalidUsername')]
+    #[Assert\Regex(pattern: '/^\w+$/', message: 'invalidUsername')]
     private $username;
 
-    /**
-     * @Assert\Email(message="invalidEmailAddress")
-     */
+    #[Assert\Email(message: 'invalidEmailAddress')]
     private $email;
 
-    /**
-     * @Assert\NotBlank(message="passwordIsIncorrect")
-     * @Assert\Length(min=6, minMessage="passwordIsLessThanLength")
-     */
+    #[Assert\NotBlank(message: 'passwordIsIncorrect')]
+    #[Assert\Length(min: 6, minMessage: 'passwordIsLessThanLength')]
     private $password;
 
 
-    /**
-     * @Assert\EqualTo(propertyPath="password", message="passwordsDoNotMatch")
-     */
+    #[Assert\EqualTo(propertyPath: 'password', message: 'passwordsDoNotMatch')]
     private $confPassword;
 
     /**

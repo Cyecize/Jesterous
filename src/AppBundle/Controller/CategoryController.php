@@ -17,8 +17,8 @@ use AppBundle\Form\CreateCategoryType;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\Util\Pageable;
 use AppBundle\ViewModel\CategoriesViewModel;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -45,11 +45,11 @@ class CategoryController extends BaseController
     }
 
     /**
-     * @Route("/categories/create", name="create_category")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return Response
      */
+    #[Route("/categories/create", name: "create_category")]
+    #[IsGranted('ROLE_ADMIN')]
     public function createCategoryAction(Request $request)
     {
         $bindingModel = new CreateCategoryBindingModel();
@@ -72,7 +72,7 @@ class CategoryController extends BaseController
         escape:
         return $this->render('admin/categories/create-category.html.twig',
             [
-                'languages' => $this->getDoctrine()->getRepository(Language::class)->findAll(),
+                'languages' => $this->entityManager->getRepository(Language::class)->findAll(),
                 'form1' => $form->createView(),
                 'model' => $bindingModel,
                 'error' => $error,
@@ -80,10 +80,10 @@ class CategoryController extends BaseController
     }
 
     /**
-     * @Route("/categories", name="categories_page")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/categories", name: "categories_page")]
     public function categoriesAction(Request $request)
     {
         $categories = $this->categoryService->findAllLocalCategories();
@@ -96,11 +96,11 @@ class CategoryController extends BaseController
     }
 
     /**
-     * @Route("/categories/{catName}", name="category_details", defaults={"catName":null})
      * @param Request $request
      * @param $catName
      * @return Response
      */
+    #[Route("/categories/{catName}", name: "category_details", defaults: ["catName" => null])]
     public function showCategoriesAction(Request $request, $catName)
     {
         $categories = $this->categoryService->findAllLocalCategories();
@@ -113,11 +113,11 @@ class CategoryController extends BaseController
     }
 
     /**
-     * @Route("/categories/{catName}/load-more", name="categories_page_load_more_articles", defaults={"catName":"All"})
      * @param Request $request
      * @param $catName
      * @return Response
      */
+    #[Route("/categories/{catName}/load-more", name: "categories_page_load_more_articles", defaults: ["catName" => "All"])]
     public function loadMoreArticlesAction(Request $request, $catName){
         return $this->render('queries/load-more-articles-query.html.twig', [
             'articles'=>$this->articleService->findArticlesByCategory($this->categoryService->findOneByName($catName), new Pageable($request)),

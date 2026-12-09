@@ -22,8 +22,8 @@ use AppBundle\Form\QuoteType;
 use AppBundle\Service\ArticleCategoryDbManager;
 use AppBundle\Service\ArticleDbManager;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -45,11 +45,11 @@ class QuotesController extends BaseController
     }
 
     /**
-     * @Route("/quotes/{id}/like", name="like_quote", defaults={"id":null}, methods={"POST"})
      * @param Request $request
      * @param $id
      * @return JsonResponse
      */
+    #[Route("/quotes/{id}/like", name: "like_quote", defaults: ["id" => null], methods: ["POST"])]
     public function likeQuoteAction(Request $request, $id)
     {
         $token = $request->get('token');
@@ -72,12 +72,12 @@ class QuotesController extends BaseController
 
 
     /**
-     * @Route("/admin/quotes/create", name="create_quote")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/admin/quotes/create", name: "create_quote")]
+    #[IsGranted('ROLE_ADMIN')]
     public function createQuoteAction(Request $request)
     {
         $bindingModel = new QuoteBindingModel();
@@ -99,13 +99,13 @@ class QuotesController extends BaseController
     }
 
     /**
-     * @Route("/admin/quotes/edit/{quoteId}", name="edit_quote", defaults={"quoteId"=null}, methods={"POST"})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @param $quoteId
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/admin/quotes/edit/{quoteId}", name: "edit_quote", defaults: ["quoteId" => null], methods: ["POST"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function editQuoteAction(Request $request, $quoteId)
     {
         $bindingModel = new QuoteBindingModel();
@@ -121,12 +121,12 @@ class QuotesController extends BaseController
     }
 
     /**
-     * @Route("/admin/quotes/view/{quoteId}", name="view_quote_admin", defaults={"quoteId"=null})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param $quoteId
      * @return JsonResponse
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/admin/quotes/view/{quoteId}", name: "view_quote_admin", defaults: ["quoteId" => null])]
+    #[IsGranted('ROLE_ADMIN')]
     public function viewQuoteAction($quoteId)
     {
         $quote = $this->quoteService->findOneById(intval($quoteId));
@@ -136,10 +136,10 @@ class QuotesController extends BaseController
     }
 
     /**
-     * @Route("/admin/quotes/all", name="observe_quotes")
-     * @Security("has_role('ROLE_ADMIN')")
      * @return Response
      */
+    #[Route("/admin/quotes/all", name: "observe_quotes")]
+    #[IsGranted('ROLE_ADMIN')]
     public function observeQuotesAction()
     {
         return $this->render('admin/quotes/all-quotes.html.twig', [
@@ -148,12 +148,12 @@ class QuotesController extends BaseController
     }
 
     /**
-     * @Route("/admin/quotes/hide", name="hide_quote", methods={"POST"})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return JsonResponse
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/admin/quotes/hide", name: "hide_quote", methods: ["POST"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function hideQuoteAction(Request $request)
     {
         $this->validateToken($request);
@@ -162,12 +162,12 @@ class QuotesController extends BaseController
     }
 
     /**
-     * @Route("/admin/quotes/show", name="show_quote", methods={"POST"})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return JsonResponse
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/admin/quotes/show", name: "show_quote", methods: ["POST"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function showQuoteAction(Request $request)
     {
         $this->validateToken($request);

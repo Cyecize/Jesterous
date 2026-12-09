@@ -13,25 +13,19 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class UserFeedbackBindingModel
 {
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\NotBlank(message="fieldCannotBeEmpty")
-     * @Assert\Length(max="50")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\NotBlank(message: 'fieldCannotBeEmpty')]
+    #[Assert\Length(max: 50)]
     private $name;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty"))
-     * @Assert\Email(message="invalidEmailAddress")
-     * @Assert\Length(max="50")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\Email(message: 'invalidEmailAddress')]
+    #[Assert\Length(max: 50)]
     private $email;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\NotBlank(message="fieldCannotBeEmpty")
-     * @Assert\Length(max="1000")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\NotBlank(message: 'fieldCannotBeEmpty')]
+    #[Assert\Length(max: 1000)]
     private $message;
 
     public function __construct()

@@ -17,9 +17,8 @@ use AppBundle\Exception\RestFriendlyExceptionImpl;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\Util\Pageable;
 use AppBundle\ViewModel\StarredArticlesViewModel;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
-
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -50,11 +49,11 @@ class StarredArticlesController extends BaseController
     }
 
     /**
-     * @Route("/users/articles/starred", name="my_starred_articles")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/users/articles/starred", name: "my_starred_articles")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function myStarredArticles(Request $request)
     {
         return $this->render('user/starred-articles.html.twig', [
@@ -67,11 +66,11 @@ class StarredArticlesController extends BaseController
     }
 
     /**
-     * @Route("/users/articles/starred-page", name="my_starred_articles_page")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/users/articles/starred-page", name: "my_starred_articles_page")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function getMyStarredArticlesPage(Request $request)
     {
         return $this->render('queries/load-more-articles-query.html.twig', [
@@ -80,13 +79,13 @@ class StarredArticlesController extends BaseController
     }
 
     /**
-     * @Route("/articles/star/{articleId}", name="add_starred_article", defaults={"articleId"=0}, methods={"POST"})
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @param $articleId
      * @return JsonResponse
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/articles/star/{articleId}", name: "add_starred_article", defaults: ["articleId" => 0], methods: ["POST"])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function addStarredArticle(Request $request, $articleId)
     {
         $this->validateToken($request);
@@ -95,13 +94,13 @@ class StarredArticlesController extends BaseController
     }
 
     /**
-     * @Route("/articles/unstar/{articleId}", name="remove_starred_article", defaults={"articleId"=0}, methods={"POST"})
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @param $articleId
      * @return JsonResponse
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/articles/unstar/{articleId}", name: "remove_starred_article", defaults: ["articleId" => 0], methods: ["POST"])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function removeStarredArticle(Request $request, $articleId)
     {
         $this->validateToken($request);

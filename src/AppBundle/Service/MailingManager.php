@@ -45,7 +45,7 @@ class MailingManager implements IMailingManager
     private $logger;
 
     /**
-     * @var \Twig_Environment
+     * @var \Twig\Environment
      */
     private $twig;
 
@@ -64,13 +64,13 @@ class MailingManager implements IMailingManager
      * @param IMailSenderManager $mailerService
      * @param IGlobalSubscriberDbManager $subscriberService
      * @param ILogDbManager $logDb
-     * @param \Twig_Environment $twig_Environment
+     * @param \Twig\Environment $twig_Environment
      * @param LocalLanguage $localLanguage
      * @param IUserDbManager $userDbManager
      */
     public function __construct(
         IMailSenderManager $mailerService, IGlobalSubscriberDbManager $subscriberService, ILogDbManager $logDb,
-        \Twig_Environment $twig_Environment, LocalLanguage $localLanguage, IUserDbManager $userDbManager)
+        \Twig\Environment $twig_Environment, LocalLanguage $localLanguage, IUserDbManager $userDbManager)
     {
         $this->mailerService = $mailerService;
         $this->subscriberService = $subscriberService;

@@ -13,8 +13,8 @@ use AppBundle\Contracts\INotificationDbManager;
 use AppBundle\Entity\Notification;
 use AppBundle\Exception\RestFriendlyExceptionImpl;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -36,11 +36,8 @@ class NotificationController extends BaseController
         $this->notificationDbService = $notificationDb;
     }
 
-    /**
-     * @Route("/notifications/mobile", name="notifications_mobile")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
-     *
-     */
+    #[Route("/notifications/mobile", name: "notifications_mobile")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function mobileNotificationsAction()
     {
         return $this->render('default/notifications.html.twig', [
@@ -49,11 +46,11 @@ class NotificationController extends BaseController
     }
 
     /**
-     * @Route("/notifications/request", name="update_notifications", methods={"POST"})
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/notifications/request", name: "update_notifications", methods: ["POST"])]
     public function updateNotificationsAction(Request $request)
     {
         $this->validateToken($request);
@@ -61,12 +58,12 @@ class NotificationController extends BaseController
     }
 
     /**
-     * @Route("/notifications/remove-all", name="notifications_remove_all")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/notifications/remove-all", name: "notifications_remove_all")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function removeAllNotificationsAction(Request $request)
     {
         $this->validateToken($request);
@@ -75,12 +72,12 @@ class NotificationController extends BaseController
     }
 
     /**
-     * @Route("/notifications/view/{notiId}", name="notification_view", defaults={"notiId"=null}, methods={"POST"})
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/notifications/view/{notiId}", name: "notification_view", defaults: ["notiId" => null], methods: ["POST"])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function viewNotification(Request $request, $notiId)
     {
         $this->validateToken($request);
@@ -91,13 +88,13 @@ class NotificationController extends BaseController
     }
 
     /**
-     * @Route("/notifications/remove/{notiId}", name="notification_remove", defaults={"notiId"=null}, methods={"POST"})
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @param $notiId
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/notifications/remove/{notiId}", name: "notification_remove", defaults: ["notiId" => null], methods: ["POST"])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function removeNotification(Request $request, $notiId)
     {
         $this->validateToken($request);

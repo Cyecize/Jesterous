@@ -15,8 +15,8 @@ use AppBundle\Exception\IllegalArgumentException;
 use AppBundle\Exception\RestFriendlyExceptionImpl;
 use AppBundle\Form\ImageType;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -36,12 +36,12 @@ class BannerController extends BaseController
     }
 
     /**
-     * @Route("/admin/banners/upload", name="upload_banner")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/admin/banners/upload", name: "upload_banner")]
+    #[IsGranted('ROLE_ADMIN')]
     public function createBannerAction(Request $request)
     {
         $bindingModel = new ImageBindingModel();
@@ -62,11 +62,11 @@ class BannerController extends BaseController
     }
 
     /**
-     * @Route("/admin/banners/browse", name="browse_banners")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/admin/banners/browse", name: "browse_banners")]
+    #[IsGranted('ROLE_ADMIN')]
     public function myImagesAction(Request $request)
     {
         return $this->render('admin/banners/browse-banners.html.twig', [
@@ -75,13 +75,13 @@ class BannerController extends BaseController
     }
 
     /**
-     * @Route("/admin/banners/remove/{bannerId}", name="remove_banner", defaults={"bannerId"=-1}, methods={"POST"})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @param $bannerId
      * @return JsonResponse
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/admin/banners/remove/{bannerId}", name: "remove_banner", defaults: ["bannerId" => -1], methods: ["POST"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function removeBannerAction(Request $request, $bannerId) {
         $this->validateToken($request);
         $banner = $this->bannerService->findOneById(intval($bannerId));
@@ -92,14 +92,14 @@ class BannerController extends BaseController
     }
 
     /**
-     * @Route("/admin/banners/edit/{bannerId}", name="edit_banner", defaults={"bannerId"=-1}, methods={"POST"})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @param $bannerId
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      * @throws IllegalArgumentException
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/admin/banners/edit/{bannerId}", name: "edit_banner", defaults: ["bannerId" => -1], methods: ["POST"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function editBannerAction(Request $request, $bannerId){
         $this->validateToken($request);
         $banner = $this->bannerService->findOneById(intval($bannerId));

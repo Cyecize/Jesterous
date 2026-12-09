@@ -15,6 +15,7 @@ parameters:
     mailer_user: ~
     mailer_password: ~
     mailer_port: ~
+    mailer_dsn: 'smtp://127.0.0.1:25'
     fb_app_id: 123456
 
     # A secret key that's used to generate certain security-related tokens

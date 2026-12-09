@@ -25,8 +25,8 @@ use AppBundle\Service\ArticleCategoryDbManager;
 use AppBundle\Service\ArticleDbManager;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\ViewModel\CategoriesViewModel;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -49,12 +49,12 @@ class CommentController extends BaseController
     }
 
     /**
-     * @Route("/articles/comments/reply", name="leave_reply_post", methods={"POST"})
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      * @throws CommentException
      */
+    #[Route("/articles/comments/reply", name: "leave_reply_post", methods: ["POST"])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function leaveReplyAction(Request $request)
     {
         $bindingModel = new CommentBindingModel();
@@ -71,11 +71,11 @@ class CommentController extends BaseController
     }
 
     /**
-     * @Route("/articles/comments/leave", name="leave_comment_post", methods={"POST"})
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      * @throws CommentException
      */
+    #[Route("/articles/comments/leave", name: "leave_comment_post", methods: ["POST"])]
     public function leaveCommentAction(Request $request)
     {
         $commentBindingModel = new CommentBindingModel();
@@ -93,17 +93,17 @@ class CommentController extends BaseController
     }
 
     /**
-     * @Route("/comments/remove/{id}", name="remove_comment", methods={"POST"}, defaults={"id":null})
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @param $id
      * @return JsonResponse
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/comments/remove/{id}", name: "remove_comment", methods: ["POST"], defaults: ["id" => null])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function removeCommentAction(Request $request, $id){
         $token = $request->get('token');
-        $article = $this->getDoctrine()->getRepository(Article::class)->findOneBy(array('id'=>$request->get('articleId')));
-        $comment = $this->getDoctrine()->getRepository(Comment::class)->findOneBy(array('id'=>$id));
+        $article = $this->entityManager->getRepository(Article::class)->findOneBy(array('id'=>$request->get('articleId')));
+        $comment = $this->entityManager->getRepository(Comment::class)->findOneBy(array('id'=>$id));
         if($comment == null || $article == null || !$this->isCsrfTokenValid($id, $token))
             throw new RestFriendlyExceptionImpl(self::ERROR_REMOVING_COMMENT, 500);
         $commenter = $comment->getUser();

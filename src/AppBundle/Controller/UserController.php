@@ -20,9 +20,10 @@ use AppBundle\Form\EditPasswordType;
 use AppBundle\Form\ImageType;
 use AppBundle\Form\UserInfoType;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 
 class UserController extends BaseController
@@ -46,11 +47,11 @@ class UserController extends BaseController
     }
 
     /**
-     * @Route("/users/show/{username}", name="user_details", defaults={"username"=null})
      * @param $username
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws UserNotFoundException
      */
+    #[Route("/users/show/{username}", name: "user_details", defaults: ["username" => null])]
     public function showProfileAction($username)
     {
         $user = $this->userService->findOneByUsername($username);
@@ -64,11 +65,11 @@ class UserController extends BaseController
     }
 
     /**
-     * @Route("/user/panel", name="user_panel")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/user/panel", name: "user_panel")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function profilePanelAction(Request $request)
     {
         return $this->render('user/panel.html.twig', [
@@ -78,12 +79,12 @@ class UserController extends BaseController
     }
 
     /**
-     * @Route("/users/password/edit", name="change_password")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/users/password/edit", name: "change_password")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function changePasswordAction(Request $request)
     {
         $bindingModel = new ChangePasswordBindingModel();
@@ -112,12 +113,12 @@ class UserController extends BaseController
     }
 
     /**
-     * @Route("/users/profile-picture", name="change_profile_picture")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/users/profile-picture", name: "change_profile_picture")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function changeProfileImageAction(Request $request)
     {
 
@@ -140,20 +141,20 @@ class UserController extends BaseController
     }
 
     /**
-     * @Route("/users/profile/destroy", name="destroy_profile")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws IllegalArgumentException
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
-    public function removeProfileAction(Request $request)
+    #[Route("/users/profile/destroy", name: "destroy_profile")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
+    public function removeProfileAction(Request $request, TokenStorageInterface $tokenStorage)
     {
         if ($request->getMethod() == "POST") {
             $userId = $this->getUserId(); //TODO !This is important since after invalidating session userId will be null
             $this->validateToken($request);
-            $this->get('security.token_storage')->setToken(null);
-            $this->get('session')->invalidate();
+            $tokenStorage->setToken(null);
+            $request->getSession()->invalidate();
             $this->userService->removeAccount($this->userService->findOneById($userId));
             return $this->redirectToRoute('homepage');
         }
@@ -161,12 +162,12 @@ class UserController extends BaseController
     }
 
     /**
-     * @Route("/users/about-me/edit", name="edit_summary")
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/users/about-me/edit", name: "edit_summary")]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function aboutMeAction(Request $request)
     {
 

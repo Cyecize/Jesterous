@@ -13,28 +13,20 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class ArticleAsMessageBindingModel
 {
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\Regex("/^\d+$/")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\Regex('/^\d+$/')]
     private $subscribe_reward__bg_article;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\Regex("/^\d+$/")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\Regex('/^\d+$/')]
     private $subscribe_reward__en_article;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\Regex("/^\d+$/")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\Regex('/^\d+$/')]
     private $subscribe_message__bg_article;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\Regex("/^\d+$/")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\Regex('/^\d+$/')]
     private $subscribe_message__en_article;
 
     public function __construct()

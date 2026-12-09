@@ -100,7 +100,7 @@ class ArticleDbManager implements IArticleDbManager
             throw new RestFriendlyExceptionImpl(sprintf("Article does not exist"), 404);
         $article->setViews($article->getViews() + 1);
         $article->setDailyViews($article->getDailyViews() + 1);
-        $this->entityManager->merge($article);
+        $this->entityManager->persist($article);
         $this->entityManager->flush();
     }
 
@@ -109,7 +109,7 @@ class ArticleDbManager implements IArticleDbManager
      */
     public function saveArticle(Article $article): void
     {
-        $this->entityManager->merge($article);
+        $this->entityManager->persist($article);
         $this->entityManager->flush();
     }
 

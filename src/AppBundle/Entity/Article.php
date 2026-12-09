@@ -6,126 +6,66 @@ use AppBundle\Constants\Config;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * Article
- *
- * @ORM\Table(name="articles")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\ArticleRepository")
- */
+#[ORM\Table(name: 'articles')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\ArticleRepository')]
 class Article
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="title", type="string", length=100)
-     */
+    #[ORM\Column(name: 'title', type: 'string', length: 100)]
     private $title;
 
-    /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="date_added", type="datetime")
-     */
+    #[ORM\Column(name: 'date_added', type: 'datetime')]
     private $dateAdded;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="summary", type="string", length=255, nullable=true)
-     */
+    #[ORM\Column(name: 'summary', type: 'string', length: 255, nullable: true)]
     private $summary;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="background_image_link", type="string", length=255, nullable=true)
-     */
+    #[ORM\Column(name: 'background_image_link', type: 'string', length: 255, nullable: true)]
     private $backgroundImageLink;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="main_content", type="text", nullable=true)
-     */
+    #[ORM\Column(name: 'main_content', type: 'text', nullable: true)]
     private $mainContent;
 
-    /**
-     * @var bool
-     *
-     * @ORM\Column(name="is_visible", type="boolean")
-     */
+    #[ORM\Column(name: 'is_visible', type: 'boolean')]
     private $isVisible;
 
-    /**
-     * @var bool
-     *
-     * @ORM\Column(name="is_notified", type="boolean", options={"default":false})
-     */
+    #[ORM\Column(name: 'is_notified', type: 'boolean', options: ['default' => false])]
     private $isNotified;
 
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="views", type="integer")
-     */
+    #[ORM\Column(name: 'views', type: 'integer')]
     private $views;
 
-    /**
-     * @var int
-     * @ORM\Column(name="daily_views", type="integer",  options={"default":0})
-     */
+    #[ORM\Column(name: 'daily_views', type: 'integer', options: ['default' => 0])]
     private $dailyViews;
 
-    /**
-     * @var float
-     * @ORM\Column(name="estimated_read_time", type="float", options={"default":0})
-     */
+    #[ORM\Column(name: 'estimated_read_time', type: 'float', options: ['default' => 0])]
     private $estimatedReadTime;
 
 
-    /**
-     * @var User
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\User")
-     * @ORM\JoinColumn(name="author_id", referencedColumnName="id", onDelete="CASCADE")
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\User')]
+    #[ORM\JoinColumn(name: 'author_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $author;
 
 
-    /**
-     * @var ArticleCategory
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\ArticleCategory", inversedBy="articles")
-     * @ORM\JoinColumn(name="category_id", referencedColumnName="id")
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\ArticleCategory', inversedBy: 'articles')]
+    #[ORM\JoinColumn(name: 'category_id', referencedColumnName: 'id')]
     private $category;
 
 
-    /**
-     * @var Comment[]
-     * @ORM\OneToMany(targetEntity="AppBundle\Entity\Comment", mappedBy="article")
-     */
+    #[ORM\OneToMany(targetEntity: 'AppBundle\Entity\Comment', mappedBy: 'article')]
     private $comments;
 
-    /**
-     * @var Tag[]
-     * @ORM\ManyToMany(targetEntity="AppBundle\Entity\Tag")
-     * @ORM\JoinTable(name="articles_tags", joinColumns={@ORM\JoinColumn(name="article_id", referencedColumnName="id", onDelete="CASCADE")},
-     *     inverseJoinColumns={@ORM\JoinColumn(name="tag_id", referencedColumnName="id", onDelete="CASCADE")})
-     */
+    #[ORM\ManyToMany(targetEntity: 'AppBundle\Entity\Tag')]
+    #[ORM\JoinTable(name: 'articles_tags')]
+    #[ORM\JoinColumn(name: 'article_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'tag_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $tags;
 
-    /**
-     * @ORM\ManyToMany(targetEntity="AppBundle\Entity\User", mappedBy="starredArticles")
-     * @var User[]
-     */
+    #[ORM\ManyToMany(targetEntity: 'AppBundle\Entity\User', mappedBy: 'starredArticles')]
     private $usersThatStarred;
 
     public function __construct()

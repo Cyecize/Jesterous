@@ -6,56 +6,32 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\PersistentCollection;
 
-/**
- * ArticleCategory
- *
- * @ORM\Table(name="article_categories")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\ArticleCategoryRepository")
- */
+#[ORM\Table(name: 'article_categories')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\ArticleCategoryRepository')]
 class ArticleCategory
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="category_name", type="string", length=50, unique=true)
-     */
+    #[ORM\Column(name: 'category_name', type: 'string', length: 50, unique: true)]
     private $categoryName;
 
-    /**
-     * @var Language
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\Language")
-     * @ORM\JoinColumn(name="language_id", referencedColumnName="id")
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\Language')]
+    #[ORM\JoinColumn(name: 'language_id', referencedColumnName: 'id')]
     private $language;
 
 
-    /**
-     * @var ArticleCategory;
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\ArticleCategory", inversedBy="childrenCategories")
-     * @ORM\JoinColumn(name="parent_id", referencedColumnName="id")
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\ArticleCategory', inversedBy: 'childrenCategories')]
+    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id')]
     private $parentCategory;
 
 
-    /**
-     * @var ArticleCategory[]
-     * @ORM\OneToMany(targetEntity="AppBundle\Entity\ArticleCategory", mappedBy="parentCategory")
-     */
+    #[ORM\OneToMany(targetEntity: 'AppBundle\Entity\ArticleCategory', mappedBy: 'parentCategory')]
     private $childrenCategories;
 
-    /**
-     * @ORM\OneToMany(targetEntity="AppBundle\Entity\Article", mappedBy="category")
-     * @var Article[]
-     */
+    #[ORM\OneToMany(targetEntity: 'AppBundle\Entity\Article', mappedBy: 'category')]
     private $articles;
 
     public function __construct()

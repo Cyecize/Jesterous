@@ -14,14 +14,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class ImageBindingModel
 {
-    /**
-     * @Assert\NotNull(message="Select image")
-     * @Assert\File(
-     *     maxSize="2M", maxSizeMessage="File size more than 2M",
-     *     mimeTypes={"image/png", "image/jpg", "image/jpeg"},
-     *     mimeTypesMessage="Please upload a valid jpg"
-     * )
-     */
+    #[Assert\NotNull(message: 'Select image')]
+    #[Assert\File(maxSize: '2M', maxSizeMessage: 'File size more than 2M', mimeTypes: ["image/png", "image/jpg", "image/jpeg"], mimeTypesMessage: 'Please upload a valid jpg')]
     private $file;
 
     public function __construct()

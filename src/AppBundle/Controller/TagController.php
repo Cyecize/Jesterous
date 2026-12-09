@@ -15,7 +15,7 @@ use AppBundle\Exception\TagNotFoundException;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\Util\Pageable;
 
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Request;
 
 class TagController extends BaseController
@@ -38,12 +38,12 @@ class TagController extends BaseController
     }
 
     /**
-     * @Route("/tags/{tagName}", name="tag_details", defaults={"tagName":null})
      * @param Request $request
      * @param $tagName
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws TagNotFoundException
      */
+    #[Route("/tags/{tagName}", name: "tag_details", defaults: ["tagName" => null])]
     public function tagDetailsAction(Request $request, $tagName)
     {
         $tag = $this->tagService->findByName($tagName);

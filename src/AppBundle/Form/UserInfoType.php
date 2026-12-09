@@ -12,8 +12,7 @@ class UserInfoType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function buildForm(FormBuilderInterface $builder, array $options)
-    {
+    public function buildForm(FormBuilderInterface $builder, array $options): void {
         $builder
             ->add('userDescription', TextType::class)
             ->add('nickname', TextType::class);
@@ -22,8 +21,7 @@ class UserInfoType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function configureOptions(OptionsResolver $resolver)
-    {
+    public function configureOptions(OptionsResolver $resolver): void {
 
     }
 }

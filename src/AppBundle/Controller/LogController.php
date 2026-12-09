@@ -12,8 +12,8 @@ use AppBundle\Contracts\ILogDbManager;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\Util\Pageable;
 use AppBundle\Util\PageRequest;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
 
 class LogController extends BaseController
@@ -29,10 +29,8 @@ class LogController extends BaseController
         $this->logService = $logDb;
     }
 
-    /**
-     * @Route("/admin/logs/show", name="show_logs")
-     * @Security("has_role('ROLE_ADMIN')")
-     */
+    #[Route("/admin/logs/show", name: "show_logs")]
+    #[IsGranted('ROLE_ADMIN')]
     public function showLogsAction()
     {
         return $this->render('admin/logs/browse-logs.html.twig', [
@@ -41,11 +39,11 @@ class LogController extends BaseController
     }
 
     /**
-     * @Route("/admin/logs/show-more", name="show_more_logs")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/admin/logs/show-more", name: "show_more_logs")]
+    #[IsGranted('ROLE_ADMIN')]
     public function loadMoreLogs(Request $request)
     {
         return $this->render('queries/load-more-logs.html.twig', [

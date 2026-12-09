@@ -13,30 +13,22 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class QuoteBindingModel
 {
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\NotBlank(message="fieldCannotBeEmpty")
-     * @Assert\Length(max="255")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\NotBlank(message: 'fieldCannotBeEmpty')]
+    #[Assert\Length(max: 255)]
     private $bgAuthorName;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\NotBlank(message="fieldCannotBeEmpty")
-     * @Assert\Length(max="255")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\NotBlank(message: 'fieldCannotBeEmpty')]
+    #[Assert\Length(max: 255)]
     private $enAuthorName;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\NotBlank(message="fieldCannotBeEmpty")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\NotBlank(message: 'fieldCannotBeEmpty')]
     private $bgQuote;
 
-    /**
-     * @Assert\NotNull(message="fieldCannotBeEmpty")
-     * @Assert\NotBlank(message="fieldCannotBeEmpty")
-     */
+    #[Assert\NotNull(message: 'fieldCannotBeEmpty')]
+    #[Assert\NotBlank(message: 'fieldCannotBeEmpty')]
     private $enQuote;
 
     public function __construct()

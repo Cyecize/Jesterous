@@ -5,42 +5,22 @@ namespace AppBundle\Entity;
 use AppBundle\Constants\Config;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * Log
- *
- * @ORM\Table(name="logs")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\LogRepository")
- */
+#[ORM\Table(name: 'logs')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\LogRepository')]
 class Log
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="date", type="datetime")
-     */
+    #[ORM\Column(name: 'date', type: 'datetime')]
     private $date;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="location", type="string", length=30)
-     */
+    #[ORM\Column(name: 'location', type: 'string', length: 30)]
     private $location;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="message", type="string", length=255)
-     */
+    #[ORM\Column(name: 'message', type: 'string', length: 255)]
     private $message;
 
 

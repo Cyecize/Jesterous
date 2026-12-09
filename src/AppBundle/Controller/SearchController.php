@@ -18,7 +18,7 @@ use AppBundle\Service\LocalLanguage;
 
 use AppBundle\Util\Pageable;
 use Doctrine\ORM\Tools\Pagination\Paginator;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Request;
 
 class SearchController extends BaseController
@@ -47,10 +47,10 @@ class SearchController extends BaseController
     }
 
     /**
-     * @Route("/search", name="search_everyone")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/search", name: "search_everyone")]
     public function searchAction(Request $request)
     {
         $searchQuery = $request->get('q');

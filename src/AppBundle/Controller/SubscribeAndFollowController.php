@@ -21,8 +21,8 @@ use AppBundle\Exception\IllegalArgumentException;
 use AppBundle\Exception\RestFriendlyExceptionImpl;
 use AppBundle\Form\NotificationType;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -62,10 +62,10 @@ class SubscribeAndFollowController extends BaseController
     }
 
     /**
-     * @Route("/subscribe", name="subscribe_page")
      * @param IArticleAsMessageManager $articleAsMessage
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/subscribe", name: "subscribe_page")]
     public function subscribePageAction(IArticleAsMessageManager $articleAsMessage)
     {
         $articleContent = null;
@@ -79,10 +79,10 @@ class SubscribeAndFollowController extends BaseController
     }
 
     /**
-     * @Route("/unsubscribe", name="unsubscribe")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      */
+    #[Route("/unsubscribe", name: "unsubscribe")]
     public function unsubscribeAction(Request $request)
     {
         $email = $request->get('email');
@@ -99,11 +99,11 @@ class SubscribeAndFollowController extends BaseController
     }
 
     /**
-     * @Route("/subscribe/global", name="subscribe_global", methods={"POST"})
      * @param Request $request
      * @param IArticleAsMessageManager $articleAsMessage
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/subscribe/global", name: "subscribe_global", methods: ["POST"])]
     public function subscribeToWebsiteAction(Request $request, IArticleAsMessageManager $articleAsMessage)
     {
         $mail = $request->get('email');
@@ -122,10 +122,8 @@ class SubscribeAndFollowController extends BaseController
         return $this->render('default/subscribe-successful.html.twig');
     }
 
-    /**
-     * @Route("/author/followers/my", name="author_followers")
-     * @Security("has_role('ROLE_AUTHOR')")
-     */
+    #[Route("/author/followers/my", name: "author_followers")]
+    #[IsGranted('ROLE_AUTHOR')]
     public function myFollowersAction()
     {
         $user = $this->userService->findOneById($this->getUserId());
@@ -136,12 +134,12 @@ class SubscribeAndFollowController extends BaseController
     }
 
     /**
-     * @Route("/author/followers/notify", name="notify_follower", methods={"POST"})
-     * @Security("has_role('ROLE_AUTHOR')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      * @throws IllegalArgumentException
      */
+    #[Route("/author/followers/notify", name: "notify_follower", methods: ["POST"])]
+    #[IsGranted('ROLE_AUTHOR')]
     public function notifyFollowerAction(Request $request)
     {
         try {
@@ -158,11 +156,11 @@ class SubscribeAndFollowController extends BaseController
     }
 
     /**
-     * @Route("/admin/notify/all", name="notify_all")
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/admin/notify/all", name: "notify_all")]
+    #[IsGranted('ROLE_ADMIN')]
     public function notifyAllUsersAction(Request $request)
     {
         $bindingModel = new NotificationBindingModel();
@@ -183,11 +181,11 @@ class SubscribeAndFollowController extends BaseController
     }
 
     /**
-     * @Route("/admin/email/all" , name="email_all_post", methods={"POST"})
-     * @Security("has_role('ROLE_ADMIN')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      */
+    #[Route("/admin/email/all", name: "email_all_post", methods: ["POST"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function emailAllSubscribersAction(Request $request)
     {
         $subject = $request->get('subject');
@@ -198,10 +196,8 @@ class SubscribeAndFollowController extends BaseController
         return $this->redirectToRoute("admin_panel", ['info' => "message sent!"]);
     }
 
-    /**
-     * @Route("/admin/email/all" , name="email_all_get", methods={"GET"})
-     * @Security("has_role('ROLE_ADMIN')")
-     */
+    #[Route("/admin/email/all", name: "email_all_get", methods: ["GET"])]
+    #[IsGranted('ROLE_ADMIN')]
     public function emailAllRequest()
     {
         return $this->render('admin/users/send-email.html.twig', [
@@ -210,13 +206,13 @@ class SubscribeAndFollowController extends BaseController
     }
 
     /**
-     * @Route("/follow/{celebId}", name="follow_someone", defaults={"celebId"=null}, methods={"POST"})
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param $celebId
      * @return JsonResponse
      * @throws RestFriendlyExceptionImpl
      * @throws IllegalArgumentException
      */
+    #[Route("/follow/{celebId}", name: "follow_someone", defaults: ["celebId" => null], methods: ["POST"])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function followUserAction($celebId)
     {
         $targetUser = $this->userService->findOneById($this->getUserId());
@@ -227,12 +223,12 @@ class SubscribeAndFollowController extends BaseController
     }
 
     /**
-     * @Route("/unfollow/{celebId}", name="unfollow_someone", defaults={"celebId"=null}, methods={"POST"})
-     * @Security("is_granted('IS_AUTHENTICATED_FULLY')")
      * @param $celebId
      * @return JsonResponse
      * @throws RestFriendlyExceptionImpl
      */
+    #[Route("/unfollow/{celebId}", name: "unfollow_someone", defaults: ["celebId" => null], methods: ["POST"])]
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function unfollowUserAction($celebId)
     {
         $targetUser = $this->userService->findOneById($this->getUserId());

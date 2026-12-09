@@ -5,55 +5,29 @@ namespace AppBundle\Entity;
 use AppBundle\Constants\Config;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * Question
- *
- * @ORM\Table(name="questions")
- * @ORM\Entity(repositoryClass="AppBundle\Repository\QuestionRepository")
- */
+#[ORM\Table(name: 'questions')]
+#[ORM\Entity(repositoryClass: 'AppBundle\Repository\QuestionRepository')]
 class Question
 {
-    /**
-     * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="name", type="string", length=50)
-     */
+    #[ORM\Column(name: 'name', type: 'string', length: 50)]
     private $name;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="email", type="string", length=50)
-     */
+    #[ORM\Column(name: 'email', type: 'string', length: 50)]
     private $email;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(name="message", type="text")
-     */
+    #[ORM\Column(name: 'message', type: 'text')]
     private $message;
 
-    /**
-     * @ORM\Column(name="date", type="datetime")
-     * @var \DateTime
-     */
+    #[ORM\Column(name: 'date', type: 'datetime')]
     private $date;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="AppBundle\Entity\User")
-     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true, onDelete="CASCADE")
-     * @var User
-     */
+    #[ORM\ManyToOne(targetEntity: 'AppBundle\Entity\User')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     private $user;
 
     public function __construct()

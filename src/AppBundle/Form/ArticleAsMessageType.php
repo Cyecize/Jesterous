@@ -23,8 +23,7 @@ class ArticleAsMessageType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function buildForm(FormBuilderInterface $builder, array $options)
-    {
+    public function buildForm(FormBuilderInterface $builder, array $options): void {
         $builder
             ->add('subscribe_reward__bg_article', IntegerType::class)
             ->add('subscribe_reward__en_article', IntegerType::class)
@@ -35,8 +34,7 @@ class ArticleAsMessageType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function configureOptions(OptionsResolver $resolver)
-    {
+    public function configureOptions(OptionsResolver $resolver): void {
         $resolver->setDefaults(array(//  'data_class' => 'AppBundle\Entity\User',
 
         ));

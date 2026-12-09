@@ -20,9 +20,11 @@ use AppBundle\Entity\User;
 use AppBundle\Exception\ArticleNotFoundException;
 use AppBundle\Form\UserRegisterType;
 use AppBundle\Service\LocalLanguage;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use Symfony\Component\ExpressionLanguage\Expression;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\Request;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class SecurityController extends BaseController
@@ -57,12 +59,12 @@ class SecurityController extends BaseController
     }
 
     /**
-     * @Route("/login", name="security_login")
      * @param AuthenticationUtils $authUtils
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
-     * @Security("is_anonymous()", message="You are already logged in")
      */
+    #[Route("/login", name: "security_login")]
+    #[IsGranted(new Expression("not is_granted('IS_AUTHENTICATED_REMEMBERED')"), message: 'You are already logged in')]
 
     public function loginAction(AuthenticationUtils $authUtils, Request $request)
     {
@@ -75,7 +77,7 @@ class SecurityController extends BaseController
 
         if ($error != null) {
             $error = $this->language->passwordIsIncorrect();
-            $repo = $this->getDoctrine()->getRepository(User::class);
+            $repo = $this->entityManager->getRepository(User::class);
             $existingUser = $repo->findOneBy(array("username" => $lastUsername));
             if ($existingUser == null)
                 $existingUser = $repo->findOneBy(array("email" => $lastUsername));
@@ -93,17 +95,17 @@ class SecurityController extends BaseController
     }
 
     /**
-     * @Route("/register", name="security_register")
      * @param Request $request
      * @param IArticleAsMessageManager $articleAsMessage
      * @param IMailingManager $mailingManager
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\ArticleNotFoundException
-     * @Security("is_anonymous()", message="You are already logged in")
      */
-    public function registerAction(Request $request, IArticleAsMessageManager $articleAsMessage, IMailingManager $mailingManager)
+    #[Route("/register", name: "security_register")]
+    #[IsGranted(new Expression("not is_granted('IS_AUTHENTICATED_REMEMBERED')"), message: 'You are already logged in')]
+    public function registerAction(Request $request, IArticleAsMessageManager $articleAsMessage, IMailingManager $mailingManager, UserPasswordHasherInterface $passwordHasher)
     {
-        $userRepo = $this->getDoctrine()->getRepository(User::class);
+        $userRepo = $this->entityManager->getRepository(User::class);
         $userBindingModel = new UserRegisterBindingModel();
 
         $bindForm = $this->createForm(UserRegisterType::class, $userBindingModel);
@@ -132,9 +134,9 @@ class SecurityController extends BaseController
             }
 
             $user = $userBindingModel->forgeUser();
-            $user->setPassword($this->get('security.password_encoder')->encodePassword($user, $user->getPassword()));
+            $user->setPassword($passwordHasher->hashPassword($user, $user->getPassword()));
 
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->entityManager;
 
             $role = $this->roleService->findByRoleName(Roles::ROLE_USER);
             if ($role == null) {
@@ -176,9 +178,9 @@ class SecurityController extends BaseController
      * But, this will never be executed. Symfony will intercept this first
      * and handle the logout automatically. See logout in app/config/security.yml
      *
-     * @Route("/logout/", name="security_logout")
      * @throws \Exception
      */
+    #[Route("/logout/", name: "security_logout")]
     public function logoutAction()
     {
         throw new \Exception('This should never be reached!');

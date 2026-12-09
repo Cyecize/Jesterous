@@ -16,8 +16,8 @@ use AppBundle\Form\ImageType;
 use AppBundle\Service\LocalLanguage;
 use AppBundle\Util\Pageable;
 use AppBundle\ViewModel\BrowseImagesBindingModel;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -44,12 +44,12 @@ class ImageController extends BaseController
     }
 
     /**
-     * @Route("/authors/images/upload", name="upload_image")
-     * @Security("has_role('ROLE_AUTHOR')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/authors/images/upload", name: "upload_image")]
+    #[IsGranted('ROLE_AUTHOR')]
     public function uploadImageAction(Request $request)
     {
         $bindingModel = new ImageBindingModel();
@@ -70,11 +70,11 @@ class ImageController extends BaseController
     }
 
     /**
-     * @Route("/authors/images/browse", name="browse_my_images")
-     * @Security("has_role('ROLE_AUTHOR')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/authors/images/browse", name: "browse_my_images")]
+    #[IsGranted('ROLE_AUTHOR')]
     public function myImagesAction(Request $request)
     {
         return $this->render('author/images/browse-images.html.twig', [
@@ -83,11 +83,11 @@ class ImageController extends BaseController
     }
 
     /**
-     * @Route("/authors/images/browse-rest", name="browse_my_images_rest")
-     * @Security("has_role('ROLE_AUTHOR')")
      * @param Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      */
+    #[Route("/authors/images/browse-rest", name: "browse_my_images_rest")]
+    #[IsGranted('ROLE_AUTHOR')]
     public function myImagesRest(Request $request)
     {
         return $this->render('queries/load-more-images-query.html.twig', [
@@ -96,13 +96,13 @@ class ImageController extends BaseController
     }
 
     /**
-     * @Route("/authors/images/remove/{imgId}", name="remove_image", defaults={"imgId"=null})
-     * @Security("has_role('ROLE_AUTHOR')")
      * @param Request $request
      * @param $imgId
      * @return JsonResponse
      * @throws \AppBundle\Exception\RestFriendlyExceptionImpl
      */
+    #[Route("/authors/images/remove/{imgId}", name: "remove_image", defaults: ["imgId" => null])]
+    #[IsGranted('ROLE_AUTHOR')]
     public function removeImageAction(Request $request, $imgId)
     {
         $this->validateToken($request);
